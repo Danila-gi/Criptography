@@ -15,11 +15,14 @@ def L_round(a: list[int]):
     result = 0
     for i in range(len(a)):
         result ^= gf_mul(KOEF[i], a[i])
-    return [result] + a
+    if len(a) < 16:
+        return [result] + a
+    return [result] + a[:-1]
 
 if __name__ == "__main__":
     R = 0
     a = list(map(int, input().split()))
-    for _ in range(16):
+    print([hex(x) for x in reversed(a)])
+    for _ in range(15):
         a = L_round(a)
         print([hex(x) for x in reversed(a)])
